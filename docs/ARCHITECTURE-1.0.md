@@ -157,6 +157,17 @@ information and the root `README.md` needs rewriting *before* that ships.
 - **The classifier is weak** — 65% accuracy at 75% coverage on 77 synthetic
   examples, with smoothing tuned on the same folds that figure is measured on.
   Treat it as a ceiling, not a measurement.
+- **Embeddings are not batch-invariant.** The quantised model's int8 kernels
+  take a different path depending on batch shape, so a vector shifts slightly
+  according to what it was embedded alongside — measured at up to 2.6e-2 per
+  dimension, which moved one example similarity from 0.639 to 0.651. A clear
+  match stays clear, but a result sitting on the 0.28 threshold can fall either
+  side of it depending on its position in a list. 0.8.0 batches the same way and
+  behaves the same, so this is pinned by a test rather than fixed, and stated in
+  the interface.
+- **The similarity threshold is uncalibrated.** 0.28 was chosen by trying it,
+  not derived. Long notes are truncated to 64 tokens before comparison, so a
+  detail at the end of a long answer is not seen at all.
 - **No accessibility audit, no clinical review, no safeguarding review.** As
   with 0.8.0.
 

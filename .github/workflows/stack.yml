@@ -121,6 +121,47 @@ jobs:
         run: docker build -f apps/ml/Dockerfile -t iftomorrow-ml:ci .
       - name: Build the interface image
         run: docker build -f apps/web/Dockerfile -t iftomorrow-web:ci .
+      # Building the image proves it compiles. This proves the browser will
+      # actually accept what it serves: a .wasm sent as anything but
+      # application/wasm will not compile, and the model would silently fail to
+      # load with nothing in the logs to say why.
+      - name: The interface serves the model assets correctly
+        run: |
+          docker run -d --name web -p 8080:8080 iftomorrow-web:ci
+          for attempt in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:8080/; then break; fi
+            sleep 1
+          done
+
+          check() {
+            local path="$1" expected="$2"
+            local actual
+            actual=$(curl -fsS -o /dev/null -D - "http://127.0.0.1:8080/$path" \
+              | tr -d '\r' | awk 'tolower($1) == "content-type:" { print $2 }')
+            if [ "$actual" != "$expected" ]; then
+              echo "::error::$path served as '$actual', expected '$expected'"
+              docker logs web
+              exit 1
+            fi
+            echo "ok  $path -> $actual"
+          }
+
+          check "ai/ort-wasm-simd-threaded.wasm" "application/wasm"
+          check "ai/ort-wasm-simd-threaded.mjs" "text/javascript"
+
+          # The model itself must be present and whole, not a 404 page.
+          size=$(curl -fsS -o /dev/null -w '%{size_download}' \
+            "http://127.0.0.1:8080/ai/model_quantized.onnx")
+          if [ "$size" -lt 20000000 ]; then
+            echo "::error::model_quantized.onnx came back as $size bytes"
+            exit 1
+          fi
+          echo "ok  model_quantized.onnx -> $size bytes"
+
+          curl -fsS -o /dev/null "http://127.0.0.1:8080/ai/vocab.txt"
+          echo "ok  vocab.txt"
+          docker rm -f web
+
       - name: No care data in the images
         run: |
           for image in iftomorrow-api:ci iftomorrow-ml:ci iftomorrow-web:ci; do

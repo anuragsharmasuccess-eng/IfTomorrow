@@ -34,10 +34,11 @@ read the same envelope throughout.
 | Writing and editing answers | `packages/core/src/edit.ts`, 44 tests |
 | Creating a plan from scratch | `apps/web/src/components/NewPlanForm.tsx` |
 | Planner editing: routines, trips, check-ins | `packages/core/src/planner.ts`, 43 tests |
+| On-device AI: tokenizer, worker, semantic search | `apps/web/src/lib/semantic.ts`, 29 tests including real inference |
 | Containers and CI | `infra/`, `.github/workflows/stack.yml` |
 
-**334 tests across the two editions**: 45 in 0.8.0, 195 in the shared domain, 22
-in the sync service, 42 in the interface, 30 in the model tooling.
+**363 tests across the two editions**: 45 in 0.8.0, 195 in the shared domain, 22
+in the sync service, 71 in the interface, 30 in the model tooling.
 
 ## Not done
 
@@ -45,16 +46,19 @@ The 1.0 interface now **creates, reads, edits and hands over** a plan: start one
 from scratch, unlock an existing one, write and clear answers a question at a
 time, add and remove profiles, add and change routines, record who has agreed to
 cover them, save a trip and a check-in, see today's conflicts, build a selective
-encrypted handover, back up and restore.
+encrypted handover, ask the plan a question with the on-device model, back up
+and restore.
 
 Still to port from `dist/`, roughly in dependency order:
 
 1. **Rehearsals** — the five situations and the follow-up checklist.
 2. **Support map** — the dependency diagram and its grouping.
-3. **On-device AI** — MiniLM worker, semantic search, topic suggestion.
-4. **Scenarios** — absence, holiday and legacy simulation.
-5. **Finance** — recurring commitments and missing cover.
-6. **Demo content** — the three guided journeys.
+3. **Scenarios** — absence, holiday and legacy simulation.
+4. **Finance** — recurring commitments and missing cover.
+5. **Demo content** — the three guided journeys.
+
+Topic suggestion is wired but not yet offered in the routine form: `suggestArea`
+exists and is tested, and the form still asks for the area directly.
 
 Until all of that lands, 1.0 is a preview and 0.8.0 is the product. The
 `README.md` says so, and the 1.0 interface says so on screen.

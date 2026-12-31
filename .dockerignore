@@ -1,6 +1,11 @@
 **/node_modules
 **/build
 **/dist
+# ...but the web image needs the shared model assets, which live in the 0.8.0
+# app's dist/ai. Only that subtree is re-included: the rest of dist/ is the
+# 0.8.0 application and no image copies it.
+!/dist/ai
+!/dist/ai/**
 **/.venv
 **/__pycache__
 **/*.egg-info

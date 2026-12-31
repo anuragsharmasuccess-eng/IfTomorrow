@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState, type ChangeEvent } from "react";
 import { LIMITS, isEnvelope, seal, type Plan, type Session } from "@iftomorrow/core";
 
+import { AskPanel } from "./components/AskPanel.js";
 import { HandoverBuilder } from "./components/HandoverBuilder.js";
 import { NewPlanForm } from "./components/NewPlanForm.js";
 import { PlanEditor } from "./components/PlanEditor.js";
@@ -190,6 +191,7 @@ export function App(): JSX.Element {
             </p>
           ) : null}
           <PlanView plan={plan} today={localDay()} />
+          <AskPanel key={plan.name} plan={plan} />
           {editable ? <PlanEditor plan={plan} onEdit={applyEdit} /> : null}
           {editable ? <PlannerEditor plan={plan} onEdit={applyEdit} /> : null}
           {plan.kind === "plan" ? (
