@@ -1,0 +1,133 @@
+name: Check IfTomorrow 1.0
+
+# The 1.0 stack, checked separately from "Check IfTomorrow" so that the
+# released 0.8.0 application keeps its own independent gate. A failure here
+# must never be able to block a fix to the app people are actually using.
+
+on:
+  push:
+    paths:
+      - "packages/**"
+      - "apps/**"
+      - "schema/**"
+      - "infra/**"
+      - ".github/workflows/stack.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Shared domain
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: packages/core/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: packages/core
+      - run: npm run typecheck
+        working-directory: packages/core
+      # Runs the differential tests against the live 0.8.0 modules and the
+      # schema-drift guard, so a change to either side fails here.
+      - run: npm test
+        working-directory: packages/core
+      - name: schema/ontology.json is up to date
+        run: |
+          npm run export:schema --silent
+          git diff --exit-code -- ../../schema/ontology.json \
+            || { echo "::error::schema/ontology.json is stale. Run: npm run export:schema"; exit 1; }
+        working-directory: packages/core
+
+  api:
+    name: Sync service
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+      # The service depends on the shared domain through a file: link, so the
+      # domain has to be compiled before the service can typecheck against it.
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: packages/core
+      - run: npm ci --ignore-scripts
+        working-directory: apps/api
+      - run: npm run typecheck
+        working-directory: apps/api
+      - run: npm test
+        working-directory: apps/api
+
+  web:
+    name: Interface
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: packages/core
+      - run: npm ci --ignore-scripts
+        working-directory: apps/web
+      - run: npm test
+        working-directory: apps/web
+      - run: npm run build
+        working-directory: apps/web
+
+  ml:
+    name: Model tooling
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: apps/ml/pyproject.toml
+      - run: pip install -e ".[dev]"
+        working-directory: apps/ml
+      - run: ruff check .
+        working-directory: apps/ml
+      - run: python -m pytest -q
+        working-directory: apps/ml
+
+  containers:
+    name: Container definitions
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose file is valid
+        run: docker compose -f infra/docker-compose.yml config --quiet
+      # Build the images rather than only linting them: a Dockerfile that does
+      # not build is a Dockerfile nobody can deploy.
+      - name: Build the sync service image
+        run: docker build -f apps/api/Dockerfile -t iftomorrow-api:ci .
+      - name: Build the model tooling image
+        run: docker build -f apps/ml/Dockerfile -t iftomorrow-ml:ci .
+      - name: Build the interface image
+        run: docker build -f apps/web/Dockerfile -t iftomorrow-web:ci .
+      - name: No care data in the images
+        run: |
+          for image in iftomorrow-api:ci iftomorrow-ml:ci iftomorrow-web:ci; do
+            if docker run --rm --entrypoint sh "$image" -c \
+              'find / -xdev \( -name "*.ift" -o -name ".env" \) -print 2>/dev/null | head -1' \
+              | grep -q .; then
+              echo "::error::$image contains a plan or secrets file"
+              exit 1
+            fi
+          done

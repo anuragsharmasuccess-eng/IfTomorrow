@@ -9,9 +9,10 @@
 *A free, local-first continuity planner for families, carers and small teams — so that if tomorrow changes, the people who step in already know what matters.*
 
 [![Check IfTomorrow](https://github.com/anuragsharmasuccess-eng/IfTomorrow/actions/workflows/test.yml/badge.svg)](https://github.com/anuragsharmasuccess-eng/IfTomorrow/actions/workflows/test.yml)
+[![Check IfTomorrow 1.0](https://github.com/anuragsharmasuccess-eng/IfTomorrow/actions/workflows/stack.yml/badge.svg)](https://github.com/anuragsharmasuccess-eng/IfTomorrow/actions/workflows/stack.yml)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-1f6feb.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.8.0-141637.svg)](CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/tests-45%20passing-3fb950.svg)](#run-the-tests)
+[![Tests](https://img.shields.io/badge/tests-166%20passing-3fb950.svg)](#run-the-tests)
 [![No backend](https://img.shields.io/badge/data-stays%20in%20your%20browser-8957e5.svg)](#privacy-and-limitations)
 [![Free to use](https://img.shields.io/badge/free-no%20account%2C%20no%20API%20key-0a7d7d.svg)](#use-it)
 
@@ -121,16 +122,75 @@ To update, push reviewed changes to `main` and repeat step 3. To roll back, reve
 
 Full instructions, including other static hosts, are in [docs/GITHUB.md](docs/GITHUB.md).
 
+## Built with
+
+Two editions live in this repository.
+
+**0.8.0 — released, in `dist/`.** Zero runtime dependencies, no build step, no
+framework. Plain ES modules, Web Crypto, Web Workers, WebAssembly and
+`localStorage`. The files you read are the files the browser runs, which is a
+property worth having in software that asks families to trust it.
+
+**1.0 — in progress, under `packages/` and `apps/`.** React, Node and Python,
+with a zero-knowledge cloud layer.
+
+| Layer | Stack | Package |
+| --- | --- | --- |
+| Shared domain, schema, sealed envelope | TypeScript, zero dependencies | `packages/core` |
+| Interface | React 18, TypeScript, Vite | `apps/web` |
+| Sync service | Node 24, Fastify, TypeScript, Postgres | `apps/api` |
+| Model tooling | Python 3.12, FastAPI, pytest | `apps/ml` |
+| Cross-language ontology | Generated from `packages/core` | `schema/ontology.json` |
+| Local stack | Docker Compose, nginx | `infra/` |
+
+The cloud layer is **zero-knowledge**: the client derives the keys and seals the
+plan, and the service stores ciphertext it has no way to read. There is no users
+table, no email column and no plaintext column — a vault is an opaque identifier
+and an opaque blob. That choice rules out server-side search, server-side AI and
+cross-user analytics, and it is what keeps the privacy claim below true.
+
+On-device inference stays on-device. The Python service trains and evaluates on
+synthetic data and is deliberately not in the path of anyone's care data.
+
+See [docs/ARCHITECTURE-1.0.md](docs/ARCHITECTURE-1.0.md) for the reasoning and
+[docs/MIGRATION.md](docs/MIGRATION.md) for what has been ported so far. **0.8.0
+is the product; 1.0 is a preview** until the port is complete.
+
 ## Run the tests
 
-Node.js 24 and npm. The dev dependencies cover tests, formatting and the pinned AI runtime.
+**166 tests across both editions.** Node.js 24, npm, and Python 3.12 for the
+model tooling.
 
 ```sh
-npm ci --ignore-scripts
-npm test
+# 0.8.0, the released app — 45 tests
+npm ci --ignore-scripts && npm test
+
+# 1.0 shared domain — 77 tests, build this first
+cd packages/core && npm ci --ignore-scripts && npm test
+
+# 1.0 sync service — 22 tests
+cd apps/api && npm ci --ignore-scripts && npm test
+
+# 1.0 interface — 19 tests
+cd apps/web && npm ci --ignore-scripts && npm test
+
+# 1.0 model tooling — 30 tests
+cd apps/ml && python3 -m venv .venv && ./.venv/bin/pip install -e ".[dev]"
+./.venv/bin/python -m pytest -q
 ```
 
-**45 tests** cover cryptographic round trips, failed unlocks, modified payloads, format limits, HTML escaping, handover minimisation, schedule conflicts, calendar privacy, ontology relationships, classification corrections, and full interface journeys in jsdom against the production modules. See [docs/TESTING.md](docs/TESTING.md).
+`npm run test:all` runs the JavaScript and TypeScript suites in sequence.
+
+The 0.8.0 suite covers cryptographic round trips, failed unlocks, modified
+payloads, format limits, HTML escaping, handover minimisation, schedule
+conflicts, calendar privacy, ontology relationships and full interface journeys
+in jsdom against the production modules. See [docs/TESTING.md](docs/TESTING.md).
+
+The 1.0 suites add the tests that make the migration safe: **cross-implementation
+tests that seal a plan with 1.0 and open it with the live 0.8.0 module and the
+reverse**, differential tests asserting both validators accept and reject the
+same 41 fixtures, and a suite that tries six ways to push plaintext past the
+sync service's boundary and is refused each time.
 
 ## How it works
 
@@ -174,6 +234,8 @@ Read [SECURITY.md](SECURITY.md) for the threat model and private disclosure proc
 | [Architecture and data format](docs/ARCHITECTURE.md) | Implementation notes |
 | [Test plan and release checklist](docs/TESTING.md) | Verification |
 | [GitHub Pages setup](docs/GITHUB.md) | Publishing and hosting |
+| [1.0 architecture](docs/ARCHITECTURE-1.0.md) | React, Node, Python and the zero-knowledge cloud layer |
+| [Migrating from 0.8.0 to 1.0](docs/MIGRATION.md) | What is ported, what is not, and the rules for the rest |
 
 [Release notes](CHANGELOG.md) · [Third-party licences](NOTICE.md) · [Contributing](CONTRIBUTING.md) · [Community expectations](CODE_OF_CONDUCT.md)
 

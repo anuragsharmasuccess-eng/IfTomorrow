@@ -1,0 +1,65 @@
+# Local cloud stack. Build context is the repository root for every service,
+# because the web and API images compile packages/core alongside themselves.
+#
+#   docker compose -f infra/docker-compose.yml up --build
+#
+# The database password here is a local development value. Nothing in this file
+# is suitable for a deployment: there is no TLS, no secret manager and no
+# backup. See docs/ARCHITECTURE-1.0.md before deploying anything.
+
+name: iftomorrow
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: iftomorrow
+      POSTGRES_PASSWORD: local-development-only
+      POSTGRES_DB: iftomorrow
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ../apps/api/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iftomorrow -d iftomorrow"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgres://iftomorrow:local-development-only@db:5432/iftomorrow
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ml:
+    build:
+      context: ..
+      dockerfile: apps/ml/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://127.0.0.1:8080
+    ports:
+      - "127.0.0.1:5173:8080"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db-data:

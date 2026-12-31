@@ -7,9 +7,10 @@
   "author": "Anurag Sharma (https://www.linkedin.com/in/anuragsharmapro/)",
   "license": "MIT",
   "scripts": {
-    "test": "node --test",
+    "test": "node --test \"tests/*.test.js\"",
     "start": "python3 -m http.server 8090 --bind 127.0.0.1 --directory dist",
-    "format": "prettier --write dist/*.js dist/*.css tests/*.js package.json"
+    "format": "prettier --write dist/*.js dist/*.css tests/*.js package.json",
+    "test:all": "npm test && npm --prefix packages/core test && npm --prefix apps/api test && npm --prefix apps/web test"
   },
   "devDependencies": {
     "jsdom": "26.1.0",
