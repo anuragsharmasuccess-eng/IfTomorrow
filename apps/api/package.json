@@ -1,0 +1,27 @@
+{
+  "name": "@iftomorrow/api",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "description": "Zero-knowledge sync service for IfTomorrow. Stores sealed envelopes it cannot read.",
+  "author": "Anurag Sharma (https://www.linkedin.com/in/anuragsharmapro/)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"build/test/*.test.js\"",
+    "start": "node build/src/index.js",
+    "dev": "node --watch build/src/index.js",
+    "clean": "rm -rf build"
+  },
+  "dependencies": {
+    "@iftomorrow/core": "file:../../packages/core",
+    "fastify": "5.2.0",
+    "pg": "8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/pg": "8.11.10",
+    "typescript": "5.7.2"
+  }
+}
