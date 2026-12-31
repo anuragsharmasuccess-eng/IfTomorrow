@@ -1,0 +1,179 @@
+/*
+ * Midnight, gold and ivory, carried over from the 0.8.0 palette so the two
+ * editions do not look like different products during the migration.
+ */
+
+:root {
+  --midnight: #141637;
+  --midnight-soft: #1e2150;
+  --ivory: #fbf8f1;
+  --gold: #c9a227;
+  --ink: #1b1b1b;
+  --muted: #5b5b6b;
+  --danger: #8c1d1d;
+  --rule: #e2ddd0;
+  --radius: 10px;
+  --measure: 68ch;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.app {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.masthead h1 {
+  margin: 0;
+  color: var(--midnight);
+  font-size: 1.9rem;
+  letter-spacing: -0.01em;
+}
+
+.masthead {
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+footer.masthead {
+  border-bottom: 0;
+  border-top: 2px solid var(--gold);
+  margin-top: 2.5rem;
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.notice {
+  background: var(--midnight);
+  color: var(--ivory);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.93rem;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.panel h2,
+.panel h3 {
+  margin-top: 0;
+  color: var(--midnight);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font: inherit;
+  margin-bottom: 0.9rem;
+}
+
+button {
+  background: var(--midnight);
+  color: var(--ivory);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: var(--muted);
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  background: var(--midnight-soft);
+}
+
+/* Focus must stay obvious. Someone may be using this one-handed, in a hurry. */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.notes dt {
+  font-weight: 700;
+  color: var(--midnight);
+  margin-top: 0.8rem;
+}
+
+.notes dd {
+  margin: 0.15rem 0 0;
+}
+
+.conflicts {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.conflicts li {
+  margin-bottom: 0.5rem;
+}
+
+.conflicts li.critical {
+  border-left: 4px solid var(--danger);
+  padding-left: 0.6rem;
+  list-style: none;
+  margin-left: -1.1rem;
+}
+
+code {
+  background: var(--ivory);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0 0.3em;
+  font-size: 0.9em;
+}
+
+@media print {
+  .notice,
+  .actions,
+  button {
+    display: none;
+  }
+}

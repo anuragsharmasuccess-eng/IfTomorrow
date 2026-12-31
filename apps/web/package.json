@@ -1,0 +1,30 @@
+{
+  "name": "@iftomorrow/web",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "description": "React interface for IfTomorrow 1.0. Keys and plaintext never leave the browser.",
+  "author": "Anurag Sharma (https://www.linkedin.com/in/anuragsharmapro/)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "preview": "vite preview --port 5174",
+    "test": "vitest run",
+    "clean": "rm -rf dist build"
+  },
+  "dependencies": {
+    "@iftomorrow/core": "file:../../packages/core",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.17",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "4.3.4",
+    "typescript": "5.7.2",
+    "vite": "6.0.5",
+    "vitest": "2.1.8"
+  }
+}
