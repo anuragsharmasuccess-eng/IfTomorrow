@@ -1,0 +1,30 @@
+{
+  "name": "@iftomorrow/core",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "description": "Shared domain, schema and sealed-envelope cryptography for IfTomorrow",
+  "author": "Anurag Sharma (https://www.linkedin.com/in/anuragsharmapro/)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./build/src/index.js",
+  "types": "./build/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./build/src/index.d.ts",
+      "default": "./build/src/index.js"
+    }
+  },
+  "files": [
+    "build/src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"build/test/*.test.js\"",
+    "clean": "rm -rf build"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "typescript": "5.7.2"
+  }
+}
