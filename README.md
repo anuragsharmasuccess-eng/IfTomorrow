@@ -56,13 +56,19 @@ Those details usually live in one person's head. IfTomorrow gets them out of the
 
 IfTomorrow is free and open source under the MIT licence. **Anyone can use it.** There is no account, no sign-up, no API key, no subscription and no server to trust — the whole product is a static website that runs in your browser and keeps your plan encrypted on your own device.
 
-There are two ways to start.
+There are three ways to start.
 
-### Option A — open the published site
+### Option A — run it straight from GitHub, with nothing installed
 
-Once the maintainer has published it (see [Publish your own copy](#publish-your-own-copy)), open the site, choose **Explore a demo**, and use fictional information. Each browser keeps its own encrypted plan; there is no shared database.
+Click **Code → Codespaces → Create codespace on main**. The repository ships a dev container that installs the dependencies, starts the static server and forwards port 8090, so the app opens in a browser preview on its own. Nothing is installed on your machine and the forwarded port stays private to your account.
 
-### Option B — run it on your own computer
+> A codespace is a disposable machine. Treat anything you enter there as throwaway, and keep real plans on a device you control.
+
+### Option B — open the published site
+
+Once it is published (see [Publish your own copy](#publish-your-own-copy)), open the site, choose **Explore a demo**, and use fictional information. Each browser keeps its own encrypted plan; there is no shared database.
+
+### Option C — run it on your own computer
 
 No build step, no install, no API key. You need Python 3 and a modern browser with Web Crypto, local storage, same-origin module workers and WebAssembly.
 
@@ -75,6 +81,12 @@ python3 -m http.server 8090 --bind 127.0.0.1 --directory dist
 Open <http://127.0.0.1:8090>. On Windows substitute `py` for `python3`. Stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.
 
 Always return to the same browser, address and port — your plan is bound to that origin. Opening the HTML as a `file://` document is unsupported. For a phone, host the `dist` folder on a trusted HTTPS origin.
+
+### Why you cannot just open the files on github.com
+
+IfTomorrow needs a real web server. GitHub's file viewer and `raw.githubusercontent.com` both send source files as `text/plain` with `X-Content-Type-Options: nosniff`, so the browser refuses to execute the ES modules and will not compile the WebAssembly. The app's content security policy also requires every asset, including the module worker, to be same-origin. Public CDN mirrors of the repository are not an option either — the quantised model is 21.9 MiB, over the usual per-file limit.
+
+So use a codespace, GitHub Pages, or a local server. All three are above.
 
 ## Try it in three minutes
 
@@ -186,7 +198,11 @@ Current priorities:
 
 **Concept creator, product designer and author of all original code in IfTomorrow.**
 
-IfTomorrow is an independent project. The concept, product design, care ontology, encrypted data model, planner and conflict-detection logic, on-device retrieval pipeline and the entire interface are Anurag Sharma's original work.
+[Anurag Sharma](https://www.linkedin.com/in/anuragsharmapro/) created IfTomorrow as an independent project and built it end to end — the twelve-topic care ontology, the encrypted browser-local data model, the deterministic planner and its conflict detection, the on-device retrieval pipeline, the support-map analytics and the entire interface are his original work, as is every line of code outside the two third-party assets credited in [NOTICE.md](NOTICE.md).
+
+The product follows a single conviction: planning for the day you cannot be there should never require a family to hand their private life to someone else's server. So IfTomorrow has no backend, no account, no API key and no analytics. A plan is encrypted with a passphrase only its owner holds, the AI runs inside the browser rather than in a data centre, and nothing is shared until a person deliberately exports a handover. Those are design decisions, not limitations, and the architecture is documented openly so that anyone can check them rather than take them on trust.
+
+It is released free under the MIT licence because the people who most need continuity planning — unpaid carers, small teams, families holding things together between appointments — are rarely the people a commercial product is built for.
 
 **→ [Connect with Anurag Sharma on LinkedIn](https://www.linkedin.com/in/anuragsharmapro/)**
 `https://www.linkedin.com/in/anuragsharmapro/`

@@ -1,0 +1,24 @@
+{
+  "name": "IfTomorrow",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "postCreateCommand": "npm ci --ignore-scripts",
+  "postAttachCommand": "python3 -m http.server 8090 --bind 127.0.0.1 --directory dist",
+  "forwardPorts": [8090],
+  "portsAttributes": {
+    "8090": {
+      "label": "IfTomorrow",
+      "onAutoForward": "openPreview",
+      "visibility": "private"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode"]
+    }
+  }
+}
