@@ -15,6 +15,7 @@ import { deriveKey, seal, type Plan, type Planner } from "@iftomorrow/core";
 import { conflictsOn, occursOn, uncoveredOn } from "../src/lib/conflicts.js";
 import { readEnvelope, writeEnvelope, STORAGE_KEY, type KeyValueStore } from "../src/lib/storage.js";
 import { SyncClient, SyncConflict, type Fetcher } from "../src/lib/sync.js";
+import { HandoverBuilder } from "../src/components/HandoverBuilder.js";
 import { PlanView } from "../src/components/PlanView.js";
 
 const PASSPHRASE = "correct horse battery staple";
@@ -275,5 +276,56 @@ describe("plan view", () => {
     const markup = renderToStaticMarkup(createElement(PlanView, { plan, today: "2026-12-15" }));
     // "Getting to know me" is a Person topic; a Pet profile must not show it.
     assert.equal(markup.split("Getting to know me").length - 1, 1);
+  });
+});
+
+describe("handover builder", () => {
+  const plan: Plan = {
+    name: "Maya",
+    author: "Jo",
+    kind: "plan",
+    notes: {
+      voice: { text: "I point to what I want.", date: "2026-11-02" },
+      safety: { text: "Key safe code is 4821.", date: "2026-11-02" },
+    },
+    planner: clashingPlanner(),
+    card: { first: "Jo 07700 900123", second: "", review: "2027-06-01" },
+    circle: [
+      {
+        name: "Milo",
+        type: "Pet",
+        notes: { food: { text: "Half a scoop.", date: "2026-11-02" } },
+      },
+    ],
+  };
+
+  function render(): string {
+    return renderToStaticMarkup(
+      createElement(HandoverBuilder, { plan, onExport: () => undefined }),
+    );
+  }
+
+  it("offers every profile, including one known only from a routine", () => {
+    const markup = render();
+    assert.match(markup, /Maya/);
+    assert.match(markup, /Milo/);
+  });
+
+  it("starts with nothing ticked", () => {
+    assert.equal(render().includes('checked=""'), false);
+  });
+
+  it("does not reveal note text or the wallet card before anything is selected", () => {
+    const markup = render();
+    assert.equal(markup.includes("Key safe code is 4821"), false);
+    assert.equal(markup.includes("07700 900123"), false);
+  });
+
+  it("says plainly that a handover cannot be withdrawn", () => {
+    assert.match(render(), /cannot be withdrawn/);
+  });
+
+  it("requires an explicit confirmation before exporting", () => {
+    assert.match(render(), /permission to make this copy/);
   });
 });

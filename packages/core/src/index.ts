@@ -36,6 +36,18 @@ export {
 } from "./envelope.js";
 
 export {
+  FORBIDDEN_IN_HANDOVER,
+  HandoverRejected,
+  buildHandover,
+  findProfile,
+  previewHandover,
+  profiles,
+  routineSummaries,
+  type HandoverPreview,
+  type HandoverSelection,
+} from "./handover.js";
+
+export {
   ValidationError,
   validatePlan,
   validatePlanner,

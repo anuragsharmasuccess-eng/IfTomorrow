@@ -7,6 +7,7 @@
 export interface LegacyCore {
   topics: Array<[string, ...unknown[]]>;
   validate: (plan: unknown) => Record<string, unknown>;
+  subset: (plan: unknown, ids: readonly string[]) => Record<string, unknown>;
   keys: (
     password: string,
     salt?: Uint8Array,
@@ -22,6 +23,7 @@ export interface LegacyOntology {
   ontology: Record<string, string[]>;
   types: string[];
   typeFor: (area: string) => string;
+  people: (plan: unknown) => Array<{ name: string; type: string; notes: unknown }>;
 }
 
 export interface LegacyPlanner {

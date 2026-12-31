@@ -30,29 +30,28 @@ read the same envelope throughout.
 | React interface, reading existing plans | `apps/web`, 19 tests |
 | Conflict detection ported | `apps/web/src/lib/conflicts.ts` |
 | Python model tooling | `apps/ml`, 30 tests |
+| Handover builder | `packages/core/src/handover.ts`, 31 tests |
 | Containers and CI | `infra/`, `.github/workflows/stack.yml` |
 
-**193 tests across the two editions**: 45 in 0.8.0, 77 in the shared domain, 22
-in the sync service, 19 in the interface, 30 in the model tooling.
+**229 tests across the two editions**: 45 in 0.8.0, 108 in the shared domain, 22
+in the sync service, 24 in the interface, 30 in the model tooling.
 
 ## Not done
 
-The 1.0 interface currently **reads** a plan: unlock, view profiles and notes,
-see today's conflicts, back up and restore. It does not yet write one.
+The 1.0 interface currently **reads** a plan and **exports handovers from it**:
+unlock, view profiles and notes, see today's conflicts, build a selective
+encrypted handover, back up and restore. It does not yet edit a plan.
 
 Still to port from `dist/`, roughly in dependency order:
 
 1. **Editing** — the twelve-question flow, saving one answer at a time.
 2. **Planner editing** — adding and changing routines, trips, check-ins.
-3. **Handover builder** — the allowlist-based selective export. This one carries
-   the most risk of a data leak and should be ported with its 0.8.0 tests
-   alongside it.
-4. **Rehearsals** — the five situations and the follow-up checklist.
-5. **Support map** — the dependency diagram and its grouping.
-6. **On-device AI** — MiniLM worker, semantic search, topic suggestion.
-7. **Scenarios** — absence, holiday and legacy simulation.
-8. **Finance** — recurring commitments and missing cover.
-9. **Demo content** — the three guided journeys.
+3. **Rehearsals** — the five situations and the follow-up checklist.
+4. **Support map** — the dependency diagram and its grouping.
+5. **On-device AI** — MiniLM worker, semantic search, topic suggestion.
+6. **Scenarios** — absence, holiday and legacy simulation.
+7. **Finance** — recurring commitments and missing cover.
+8. **Demo content** — the three guided journeys.
 
 Until all of that lands, 1.0 is a preview and 0.8.0 is the product. The
 `README.md` says so, and the 1.0 interface says so on screen.

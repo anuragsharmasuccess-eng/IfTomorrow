@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState, type ChangeEvent } from "react";
 import { LIMITS, isEnvelope, type Plan } from "@iftomorrow/core";
 
+import { HandoverBuilder } from "./components/HandoverBuilder.js";
 import { PlanView } from "./components/PlanView.js";
 import { SyncPanel } from "./components/SyncPanel.js";
 import { UnlockForm } from "./components/UnlockForm.js";
@@ -8,6 +9,24 @@ import { browserStore, envelopeFormat, readEnvelope } from "./lib/storage.js";
 import { SyncClient, type VaultState } from "./lib/sync.js";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+
+/**
+ * Offers a sealed file for download.
+ *
+ * The blob is built and revoked in this tab. Nothing is uploaded, and the
+ * filename carries the profile name but never any note text.
+ */
+function downloadSealed(sealed: string, filename: string): void {
+  const url = URL.createObjectURL(new Blob([sealed], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.rel = "noopener";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
 
 /** Today in the device's own calendar, as YYYY-MM-DD. */
 function localDay(now = new Date()): string {
@@ -23,6 +42,7 @@ export function App(): JSX.Element {
   const [plan, setPlan] = useState<Plan | null>(null);
   const [vault, setVault] = useState<VaultState | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const onUnlocked = useCallback((opened: Plan, envelope: string) => {
     setPlan(opened);
@@ -109,7 +129,24 @@ export function App(): JSX.Element {
               Lock
             </button>
           </div>
+          {notice ? (
+            <p className="notice" role="status">
+              {notice}
+            </p>
+          ) : null}
           <PlanView plan={plan} today={localDay()} />
+          {plan.kind === "plan" ? (
+            <HandoverBuilder
+              plan={plan}
+              onExport={(sealed, filename) => {
+                downloadSealed(sealed, filename);
+                setNotice(
+                  `${filename} downloaded. Open it in a fresh browser with the new passphrase ` +
+                    "before you rely on it.",
+                );
+              }}
+            />
+          ) : null}
           {API_BASE_URL ? (
             <SyncPanel
               client={client}
