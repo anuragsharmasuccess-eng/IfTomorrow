@@ -4,18 +4,26 @@
 
 # IfTomorrow
 
-**See today's commitments, plan time away, and practise handovers together.**
+### See today's commitments, plan time away, and practise handovers together.
 
-*A local-first continuity planner for families, carers and small teams — so that if tomorrow changes, the people who step in already know what matters.*
+*A free, local-first continuity planner for families, carers and small teams — so that if tomorrow changes, the people who step in already know what matters.*
 
 [![Check IfTomorrow](https://github.com/anuragsharmasuccess-eng/IfTomorrow/actions/workflows/test.yml/badge.svg)](https://github.com/anuragsharmasuccess-eng/IfTomorrow/actions/workflows/test.yml)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-1f6feb.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.8.0-141637.svg)](CHANGELOG.md)
-[![Node](https://img.shields.io/badge/Node-24-5fa04e.svg)](#run-the-tests)
+[![Tests](https://img.shields.io/badge/tests-45%20passing-3fb950.svg)](#run-the-tests)
 [![No backend](https://img.shields.io/badge/data-stays%20in%20your%20browser-8957e5.svg)](#privacy-and-limitations)
+[![Free to use](https://img.shields.io/badge/free-no%20account%2C%20no%20API%20key-0a7d7d.svg)](#use-it)
 
-**Created, designed and built by [Anurag Sharma](https://www.linkedin.com/in/anuragsharmapro/)**
-Author of code · Concept creator
+<br>
+
+### Created by Anurag Sharma
+
+**Concept creator · Product designer · Author of all original code**
+
+[![Connect on LinkedIn](https://img.shields.io/badge/Anurag%20Sharma-Connect%20on%20LinkedIn-0A66C2?logo=linkedin&logoColor=white&style=for-the-badge)](https://www.linkedin.com/in/anuragsharmapro/)
+
+<sub>linkedin.com/in/anuragsharmapro</sub>
 
 </div>
 
@@ -44,11 +52,33 @@ Those details usually live in one person's head. IfTomorrow gets them out of the
 | 🔐 **Private AI** | A quantised MiniLM encoder runs on-device for semantic search and optional topic suggestions. No API key, no cloud inference, no generative model. |
 | 💷 **Finance** | Recurring payment commitments and missing cover, tracked in pounds. |
 
+## Use it
+
+IfTomorrow is free and open source under the MIT licence. **Anyone can use it.** There is no account, no sign-up, no API key, no subscription and no server to trust — the whole product is a static website that runs in your browser and keeps your plan encrypted on your own device.
+
+There are two ways to start.
+
+### Option A — open the published site
+
+Once the maintainer has published it (see [Publish your own copy](#publish-your-own-copy)), open the site, choose **Explore a demo**, and use fictional information. Each browser keeps its own encrypted plan; there is no shared database.
+
+### Option B — run it on your own computer
+
+No build step, no install, no API key. You need Python 3 and a modern browser with Web Crypto, local storage, same-origin module workers and WebAssembly.
+
+```sh
+git clone https://github.com/anuragsharmasuccess-eng/IfTomorrow.git
+cd IfTomorrow
+python3 -m http.server 8090 --bind 127.0.0.1 --directory dist
+```
+
+Open <http://127.0.0.1:8090>. On Windows substitute `py` for `python3`. Stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+
+Always return to the same browser, address and port — your plan is bound to that origin. Opening the HTML as a `file://` document is unsupported. For a phone, host the `dist` folder on a trusted HTTPS origin.
+
 ## Try it in three minutes
 
-No install, no account, no sign-up.
-
-1. Open the app and choose **Explore a demo → Explore the dashboard**. Everything in the demo is fictional and edits disappear on exit.
+1. Choose **Explore a demo → Explore the dashboard**. Everything in the demo is fictional and edits disappear on exit.
 2. Look at **Dashboard**. Breakfast runs 08:00–08:30 and Milo's walk starts at 08:15 — both assigned to Jo. Both need attention.
 3. Open **More → Holiday** and read **Largest potential gain**. Reassigning one recurring task resolves both clashes on each of seven days.
 4. Enter Jo in **Unavailable backups**, run the scenario, and see which evening calls also lose cover. Clear the field and rerun to compare.
@@ -62,31 +92,22 @@ Choose **Start my resilience plan**, enter two aliases, and add one routine or s
 
 Nothing is written until the final step. Returning to the same browser shows **Open my plan**.
 
+> [!WARNING]
 > **Store the passphrase safely. There is no reset and no server-side recovery.**
 
-## Run it on your computer
+## Publish your own copy
 
-The application is a static, responsive website. There is no build step, no server process, no remote API and no embedded font. Model files ship in the source and the browser loads them on demand.
+The repository ships a manual **Publish IfTomorrow** workflow that runs the tests, verifies the site contents and deploys only `dist` to GitHub Pages. Publication is deliberately manual — it never fires automatically on push.
 
-```sh
-python3 -m http.server 8090 --bind 127.0.0.1 --directory dist
-```
+1. **Fork or clone** this repository. GitHub Pages on the Free plan requires the repository to be **public**.
+2. Open **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open **Actions → Publish IfTomorrow → Run workflow**, select `main`, and confirm **Run workflow**.
+4. When both jobs pass, follow the environment link. For a repository named `IfTomorrow` the default address is `https://YOUR-USERNAME.github.io/IfTomorrow/`.
+5. In a fresh browser, using fictional information, open all three guided stories and check that the local AI loads — **Dashboard → Describe my day → Try example → Suggest tasks**. The first model load needs a connection and downloads tens of megabytes.
 
-Open <http://127.0.0.1:8090>. On Windows substitute `py` for `python3`. Stop with <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+To update, push reviewed changes to `main` and repeat step 3. To roll back, revert in Git and publish the reviewed revision.
 
-Always use the same browser, address and port — the plan is bound to that origin. Opening the HTML as a `file://` document is unsupported. For a phone, host the `dist` folder on a trusted HTTPS origin.
-
-**Requirements:** a modern browser with Web Crypto, local storage, same-origin module workers and WebAssembly.
-
-## Publish it
-
-The repository ships a manual **Publish IfTomorrow** action that runs the tests, verifies the site contents and deploys only `dist` to GitHub Pages.
-
-1. **Settings → Pages → Build and deployment → Source:** GitHub Actions.
-2. **Actions → Publish IfTomorrow → Run workflow →** select `main` → **Run workflow**.
-3. Follow the environment link once both jobs pass.
-
-Publication is deliberately manual, never automatic on push. Full instructions, including other static hosts, are in [docs/GITHUB.md](docs/GITHUB.md).
+Full instructions, including other static hosts, are in [docs/GITHUB.md](docs/GITHUB.md).
 
 ## Run the tests
 
@@ -107,7 +128,7 @@ npm test
 
 **Handovers.** Built from a topic allowlist, not a filter — the planner, other profiles and the wallet card cannot leak into a selective export. Only a full backup can be restored.
 
-**On-device AI.** `semantic.js` implements a short English WordPiece tokenizer with attention-masked mean pooling and cosine ranking. `worker.js` runs quantised MiniLM in a same-origin module worker, batches of six, inputs truncated to 64 tokens. Search shows at most three results above a 0.28 similarity threshold. No embeddings are persisted and workers are terminated after each query or on lock. A missing model or unsupported browser falls back to manual categorisation and keyword topic search.
+**On-device AI.** `semantic.js` implements a short English WordPiece tokenizer with attention-masked mean pooling and cosine ranking. `worker.js` runs quantised MiniLM in a same-origin module worker, in batches of six, with inputs truncated to 64 tokens. Search shows at most three results above a 0.28 similarity threshold. No embeddings are persisted and workers are terminated after each query or on lock. A missing model or unsupported browser falls back to manual categorisation and keyword topic search.
 
 **Ontology.** `ontology.js` defines entity types and typed edges — `dependsOn`, `confirmedBy`, `proposedFor`, `fallbackContact`, `needs`, `hasNote` — materialised in memory from a decrypted plan. It is a small application ontology, not a medical terminology or an OWL reasoner.
 
@@ -155,20 +176,38 @@ Current priorities:
 - Independent security review
 - Better support for people who communicate without speech
 
-## Author
+---
 
-**Anurag Sharma** — author of code and concept creator.
-[LinkedIn](https://www.linkedin.com/in/anuragsharmapro/)
+## About the creator
 
-IfTomorrow is an independent project. The concept, product design, ontology, cryptographic data model, planner logic and interface are original work.
+<img src="dist/sun.svg" width="56" align="left" alt="">
+
+### Anurag Sharma
+
+**Concept creator, product designer and author of all original code in IfTomorrow.**
+
+IfTomorrow is an independent project. The concept, product design, care ontology, encrypted data model, planner and conflict-detection logic, on-device retrieval pipeline and the entire interface are Anurag Sharma's original work.
+
+**→ [Connect with Anurag Sharma on LinkedIn](https://www.linkedin.com/in/anuragsharmapro/)**
+`https://www.linkedin.com/in/anuragsharmapro/`
+
+If you use, fork, deploy or write about IfTomorrow, please keep this attribution and link the profile above. If this project is useful to you or your organisation, a message on LinkedIn is genuinely welcome — especially from carers, clinicians, accessibility specialists and security reviewers.
+
+You can also cite this work with GitHub's **Cite this repository** button, generated from [CITATION.cff](CITATION.cff).
 
 ## Licence
 
-[MIT](LICENSE) © 2026 Anurag Sharma.
+[MIT](LICENSE) © 2026 **Anurag Sharma**.
+
+You are free to use, copy, modify, merge, publish, distribute, sublicense and sell copies of the software, provided the copyright notice and permission notice are kept in all copies or substantial portions.
 
 The bundled model and WebAssembly runtime retain their own licences — [Xenova/all-MiniLM-L6-v2](https://huggingface.co/Xenova/all-MiniLM-L6-v2) under Apache 2.0 and [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) under MIT. Preserve the notices under `dist/ai` when redistributing. See [NOTICE.md](NOTICE.md).
 
 <div align="center">
 <br>
-<sub>Version 0.8.0 · Community preview · English</sub>
+
+**IfTomorrow** · Version 0.8.0 · Community preview · English
+
+Created by **[Anurag Sharma](https://www.linkedin.com/in/anuragsharmapro/)**
+
 </div>

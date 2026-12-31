@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: IfTomorrow
+message: >-
+  If you use, deploy or build on IfTomorrow, please cite it and credit
+  Anurag Sharma as its creator.
+type: software
+authors:
+  - given-names: Anurag
+    family-names: Sharma
+    website: "https://www.linkedin.com/in/anuragsharmapro/"
+    roles:
+      - conceptualization
+      - software
+      - design
+abstract: >-
+  IfTomorrow is a free, local-first continuity planner for families, carers
+  and small teams. It records how a person wants to be supported, detects
+  conflicts in recurring routines, simulates planned and unexpected absences,
+  rehearses handovers, and produces selective encrypted handover files. All
+  data stays encrypted in the browser with AES-GCM and PBKDF2; semantic search
+  and topic suggestions run on-device with a quantised MiniLM encoder, with no
+  API key, account or server-side care data.
+version: 0.8.0
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/anuragsharmasuccess-eng/IfTomorrow"
+keywords:
+  - caregiving
+  - continuity-planning
+  - resilience
+  - local-first
+  - privacy
+  - accessibility
+  - on-device-ai
+  - family-care
