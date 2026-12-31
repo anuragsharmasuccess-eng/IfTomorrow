@@ -1,10 +1,15 @@
 import { useId, useState, type FormEvent } from "react";
-import { MIN_PASSPHRASE, open, type Plan } from "@iftomorrow/core";
+import { MIN_PASSPHRASE, open, type Plan, type Session } from "@iftomorrow/core";
 
 export interface UnlockFormProps {
   /** The sealed envelope to open: from browser storage or a chosen .ift file. */
   sealed: string;
-  onUnlocked: (plan: Plan, sealed: string) => void;
+  /**
+   * Receives the opened plan, the envelope it came from, and the derived key.
+   * The key is kept so later edits can be re-sealed without asking for the
+   * passphrase again; it is non-extractable, so holding it exposes nothing.
+   */
+  onUnlocked: (plan: Plan, sealed: string, session: Session) => void;
 }
 
 /**
@@ -27,7 +32,7 @@ export function UnlockForm({ sealed, onUnlocked }: UnlockFormProps): JSX.Element
     try {
       const opened = await open(sealed, passphrase);
       setPassphrase("");
-      onUnlocked(opened.plan, sealed);
+      onUnlocked(opened.plan, sealed, opened.session);
     } catch (cause) {
       // Wrong passphrase and corrupt ciphertext are indistinguishable here, by
       // design. Saying which would tell an attacker whether a guess was close.

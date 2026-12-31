@@ -12,7 +12,7 @@
 [![Check IfTomorrow 1.0](https://github.com/anuragsharmasuccess-eng/IfTomorrow/actions/workflows/stack.yml/badge.svg)](https://github.com/anuragsharmasuccess-eng/IfTomorrow/actions/workflows/stack.yml)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-1f6feb.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.8.0-141637.svg)](CHANGELOG.md)
-[![Tests](https://img.shields.io/badge/tests-229%20passing-3fb950.svg)](#run-the-tests)
+[![Tests](https://img.shields.io/badge/tests-281%20passing-3fb950.svg)](#run-the-tests)
 [![No backend](https://img.shields.io/badge/data-stays%20in%20your%20browser-8957e5.svg)](#privacy-and-limitations)
 [![Free to use](https://img.shields.io/badge/free-no%20account%2C%20no%20API%20key-0a7d7d.svg)](#use-it)
 
@@ -158,20 +158,20 @@ is the product; 1.0 is a preview** until the port is complete.
 
 ## Run the tests
 
-**229 tests across both editions.** Node.js 24, npm, and Python 3.12 for the
+**281 tests across both editions.** Node.js 24, npm, and Python 3.12 for the
 model tooling.
 
 ```sh
 # 0.8.0, the released app — 45 tests
 npm ci --ignore-scripts && npm test
 
-# 1.0 shared domain — 108 tests, build this first
+# 1.0 shared domain — 152 tests, build this first
 cd packages/core && npm ci --ignore-scripts && npm test
 
 # 1.0 sync service — 22 tests
 cd apps/api && npm ci --ignore-scripts && npm test
 
-# 1.0 interface — 24 tests
+# 1.0 interface — 32 tests
 cd apps/web && npm ci --ignore-scripts && npm test
 
 # 1.0 model tooling — 30 tests

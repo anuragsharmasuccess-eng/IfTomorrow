@@ -16,6 +16,8 @@ import { conflictsOn, occursOn, uncoveredOn } from "../src/lib/conflicts.js";
 import { readEnvelope, writeEnvelope, STORAGE_KEY, type KeyValueStore } from "../src/lib/storage.js";
 import { SyncClient, SyncConflict, type Fetcher } from "../src/lib/sync.js";
 import { HandoverBuilder } from "../src/components/HandoverBuilder.js";
+import { NewPlanForm } from "../src/components/NewPlanForm.js";
+import { PlanEditor } from "../src/components/PlanEditor.js";
 import { PlanView } from "../src/components/PlanView.js";
 
 const PASSPHRASE = "correct horse battery staple";
@@ -327,5 +329,66 @@ describe("handover builder", () => {
 
   it("requires an explicit confirmation before exporting", () => {
     assert.match(render(), /permission to make this copy/);
+  });
+});
+
+describe("plan editor", () => {
+  const plan: Plan = {
+    name: "Maya",
+    author: "Jo",
+    kind: "plan",
+    notes: { voice: { text: "I point to what I want.", date: "2026-11-02" } },
+    circle: [{ name: "Milo", type: "Pet", notes: {} }],
+  };
+
+  function render(): string {
+    return renderToStaticMarkup(
+      createElement(PlanEditor, { plan, onEdit: () => undefined }),
+    );
+  }
+
+  it("lists the questions for the selected profile", () => {
+    const markup = render();
+    assert.match(markup, /Getting to know me/);
+    assert.match(markup, /On arrival/);
+  });
+
+  it("shows an existing answer with the date it was written", () => {
+    assert.match(render(), /I point to what I want\.[\s\S]*written 2026-11-02/);
+  });
+
+  it("marks unanswered questions plainly rather than scoring them", () => {
+    const markup = render();
+    assert.match(markup, /Not answered yet/);
+    assert.match(markup, /1 of 12 questions answered/);
+    assert.doesNotMatch(markup, /%|complete|ready/i);
+  });
+
+  it("says a blank answer is better than a guess", () => {
+    assert.match(render(), /blank answer is better than a guess/);
+  });
+
+  it("warns against recording credentials and medical directions", () => {
+    assert.match(render(), /passwords, door codes, account numbers and medical directions/);
+  });
+});
+
+describe("new plan form", () => {
+  function render(): string {
+    return renderToStaticMarkup(createElement(NewPlanForm, { onCreated: () => undefined }));
+  }
+
+  it("states that the passphrase cannot be reset, before it is chosen", () => {
+    assert.match(render(), /no way to reset this passphrase/);
+  });
+
+  it("asks who the plan is about and who is writing it", () => {
+    const markup = render();
+    assert.match(markup, /Who is this plan about\?/);
+    assert.match(markup, /Who is writing it\?/);
+  });
+
+  it("starts disabled, so nothing is written by accident", () => {
+    assert.match(render(), /disabled=""/);
   });
 });

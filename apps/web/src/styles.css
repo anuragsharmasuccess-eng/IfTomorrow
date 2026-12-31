@@ -236,3 +236,55 @@ details > summary {
 .preview p {
   margin: 0.2rem 0 0.8rem;
 }
+
+/* Question list */
+.questions {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.questions > li {
+  border-top: 1px solid var(--rule);
+  padding: 0.7rem 0;
+}
+
+.questions > li:first-child {
+  border-top: 0;
+}
+
+.question {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.question p {
+  margin: 0.2rem 0 0;
+}
+
+.question button {
+  flex: none;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--midnight);
+  border: 1px solid var(--rule);
+}
+
+button.secondary:hover:not(:disabled) {
+  background: var(--ivory);
+  color: var(--midnight);
+}
+
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font: inherit;
+  margin-bottom: 0.4rem;
+  resize: vertical;
+}

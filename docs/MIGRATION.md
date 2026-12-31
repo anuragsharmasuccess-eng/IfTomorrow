@@ -31,27 +31,29 @@ read the same envelope throughout.
 | Conflict detection ported | `apps/web/src/lib/conflicts.ts` |
 | Python model tooling | `apps/ml`, 30 tests |
 | Handover builder | `packages/core/src/handover.ts`, 31 tests |
+| Writing and editing answers | `packages/core/src/edit.ts`, 44 tests |
+| Creating a plan from scratch | `apps/web/src/components/NewPlanForm.tsx` |
 | Containers and CI | `infra/`, `.github/workflows/stack.yml` |
 
-**229 tests across the two editions**: 45 in 0.8.0, 108 in the shared domain, 22
-in the sync service, 24 in the interface, 30 in the model tooling.
+**281 tests across the two editions**: 45 in 0.8.0, 152 in the shared domain, 22
+in the sync service, 32 in the interface, 30 in the model tooling.
 
 ## Not done
 
-The 1.0 interface currently **reads** a plan and **exports handovers from it**:
-unlock, view profiles and notes, see today's conflicts, build a selective
-encrypted handover, back up and restore. It does not yet edit a plan.
+The 1.0 interface now **creates, reads, edits and hands over** a plan: start one
+from scratch, unlock an existing one, write and clear answers a question at a
+time, add and remove profiles, see today's conflicts, build a selective
+encrypted handover, back up and restore. It does not yet edit the planner.
 
 Still to port from `dist/`, roughly in dependency order:
 
-1. **Editing** — the twelve-question flow, saving one answer at a time.
-2. **Planner editing** — adding and changing routines, trips, check-ins.
-3. **Rehearsals** — the five situations and the follow-up checklist.
-4. **Support map** — the dependency diagram and its grouping.
-5. **On-device AI** — MiniLM worker, semantic search, topic suggestion.
-6. **Scenarios** — absence, holiday and legacy simulation.
-7. **Finance** — recurring commitments and missing cover.
-8. **Demo content** — the three guided journeys.
+1. **Planner editing** — adding and changing routines, trips, check-ins.
+2. **Rehearsals** — the five situations and the follow-up checklist.
+3. **Support map** — the dependency diagram and its grouping.
+4. **On-device AI** — MiniLM worker, semantic search, topic suggestion.
+5. **Scenarios** — absence, holiday and legacy simulation.
+6. **Finance** — recurring commitments and missing cover.
+7. **Demo content** — the three guided journeys.
 
 Until all of that lands, 1.0 is a preview and 0.8.0 is the product. The
 `README.md` says so, and the 1.0 interface says so on screen.

@@ -36,6 +36,22 @@ export {
 } from "./envelope.js";
 
 export {
+  EditRejected,
+  addProfile,
+  clearNote,
+  createPlan,
+  progressFor,
+  removeProfile,
+  setAuthor,
+  today,
+  writeNote,
+  type NewPlan,
+  type NewProfile,
+  type Progress,
+  type WriteNote,
+} from "./edit.js";
+
+export {
   FORBIDDEN_IN_HANDOVER,
   HandoverRejected,
   buildHandover,
