@@ -36,6 +36,23 @@ export {
 } from "./envelope.js";
 
 export {
+  DELAYS,
+  MAX_TRIP_DAYS,
+  addTask,
+  blankTask,
+  markDone,
+  removeTask,
+  setCheckIn,
+  setCover,
+  setTrip,
+  summarise,
+  updateTask,
+  type PlannerSummary,
+  type TaskDraft,
+  type TripDraft,
+} from "./planner.js";
+
+export {
   EditRejected,
   addProfile,
   clearNote,

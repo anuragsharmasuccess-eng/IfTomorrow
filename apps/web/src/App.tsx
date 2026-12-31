@@ -4,6 +4,7 @@ import { LIMITS, isEnvelope, seal, type Plan, type Session } from "@iftomorrow/c
 import { HandoverBuilder } from "./components/HandoverBuilder.js";
 import { NewPlanForm } from "./components/NewPlanForm.js";
 import { PlanEditor } from "./components/PlanEditor.js";
+import { PlannerEditor } from "./components/PlannerEditor.js";
 import { PlanView } from "./components/PlanView.js";
 import { SyncPanel } from "./components/SyncPanel.js";
 import { UnlockForm } from "./components/UnlockForm.js";
@@ -190,6 +191,7 @@ export function App(): JSX.Element {
           ) : null}
           <PlanView plan={plan} today={localDay()} />
           {editable ? <PlanEditor plan={plan} onEdit={applyEdit} /> : null}
+          {editable ? <PlannerEditor plan={plan} onEdit={applyEdit} /> : null}
           {plan.kind === "plan" ? (
             <HandoverBuilder
               plan={plan}

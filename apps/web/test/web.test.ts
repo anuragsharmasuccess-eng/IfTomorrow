@@ -18,6 +18,8 @@ import { SyncClient, SyncConflict, type Fetcher } from "../src/lib/sync.js";
 import { HandoverBuilder } from "../src/components/HandoverBuilder.js";
 import { NewPlanForm } from "../src/components/NewPlanForm.js";
 import { PlanEditor } from "../src/components/PlanEditor.js";
+import { PlannerEditor } from "../src/components/PlannerEditor.js";
+import { RoutineForm } from "../src/components/RoutineForm.js";
 import { PlanView } from "../src/components/PlanView.js";
 
 const PASSPHRASE = "correct horse battery staple";
@@ -390,5 +392,89 @@ describe("new plan form", () => {
 
   it("starts disabled, so nothing is written by accident", () => {
     assert.match(render(), /disabled=""/);
+  });
+});
+
+describe("planner editor", () => {
+  const plan: Plan = {
+    name: "Maya",
+    author: "Jo",
+    kind: "plan",
+    notes: {},
+    planner: {
+      tasks: [
+        { ...clashingPlanner().tasks[0]!, state: "Confirmed", backup: "Jo" },
+        { ...clashingPlanner().tasks[1]!, state: "Asked", backup: "Ellis", urgent: true },
+        { ...clashingPlanner().tasks[1]!, title: "Evening call", backup: "", state: "Unassigned" },
+      ],
+      trip: null,
+    },
+  };
+
+  function render(): string {
+    return renderToStaticMarkup(
+      createElement(PlannerEditor, { plan, onEdit: () => undefined }),
+    );
+  }
+
+  it("counts routines and how many have nobody confirmed", () => {
+    assert.match(render(), /3 routines, 2 with nobody confirmed/);
+  });
+
+  it("shows cover status as the stored word, not a symbol", () => {
+    const markup = render();
+    assert.match(markup, /Confirmed/);
+    assert.match(markup, /Asked/);
+    assert.match(markup, /Nobody asked yet/);
+  });
+
+  it("distinguishes asked from confirmed", () => {
+    // Flattening these into one tick is how a morning looks covered when
+    // nobody has replied.
+    const markup = render();
+    assert.notEqual(markup.indexOf("Asked"), markup.indexOf("Confirmed"));
+  });
+
+  it("flags a high-priority routine in words", () => {
+    assert.match(render(), /high priority/);
+  });
+
+  it("says plainly that nothing watches the check-in", () => {
+    assert.match(render(), /Nothing watches this/);
+    assert.match(render(), /no alert, no message and no escalation/);
+  });
+
+  it("explains that the delay does not change what anyone was asked to cover", () => {
+    assert.match(render(), /does not change what anyone has been asked to cover/);
+  });
+});
+
+describe("routine form", () => {
+  function render(): string {
+    return renderToStaticMarkup(
+      createElement(RoutineForm, {
+        submitLabel: "Add this routine",
+        onSubmit: () => undefined,
+        onCancel: () => undefined,
+      }),
+    );
+  }
+
+  it("starts unassigned, so nothing reads as covered before anyone agrees", () => {
+    const markup = render();
+    assert.match(markup, /Have they agreed\?/);
+    assert.match(markup, /disabled=""/);
+  });
+
+  it("says only Confirmed counts as covered", () => {
+    assert.match(render(), /Only <strong>Confirmed<\/strong> counts as covered/);
+  });
+
+  it("warns that an optimistic duration hides a real conflict", () => {
+    assert.match(render(), /optimistic[\s\S]*hides a real conflict/);
+  });
+
+  it("says a second contact is never counted as cover", () => {
+    assert.match(render(), /Never counted as cover/);
   });
 });
