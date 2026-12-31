@@ -1,0 +1,123 @@
+{
+  "$comment": "Generated from packages/core/src/schema.ts by `npm run export:schema`. Do not edit by hand.",
+  "version": 3,
+  "topics": [
+    "voice",
+    "first",
+    "morning",
+    "food",
+    "day",
+    "comfort",
+    "evening",
+    "contacts",
+    "safety",
+    "boundaries",
+    "next",
+    "joy"
+  ],
+  "profileTypes": [
+    "Person",
+    "Pet",
+    "Team",
+    "Household"
+  ],
+  "ontology": {
+    "Person": [
+      "voice",
+      "first",
+      "morning",
+      "food",
+      "day",
+      "comfort",
+      "evening",
+      "contacts",
+      "safety",
+      "boundaries",
+      "next",
+      "joy"
+    ],
+    "Pet": [
+      "first",
+      "food",
+      "day",
+      "comfort",
+      "evening",
+      "contacts",
+      "safety",
+      "next"
+    ],
+    "Team": [
+      "first",
+      "day",
+      "contacts",
+      "boundaries",
+      "next"
+    ],
+    "Household": [
+      "first",
+      "day",
+      "contacts",
+      "boundaries",
+      "next"
+    ]
+  },
+  "areas": [
+    "Family",
+    "Pets",
+    "Work",
+    "Home",
+    "Community",
+    "Finance"
+  ],
+  "typeForArea": {
+    "Family": "Person",
+    "Pets": "Pet",
+    "Work": "Team",
+    "Community": "Team",
+    "Home": "Household",
+    "Finance": "Household"
+  },
+  "states": [
+    "Unassigned",
+    "Asked",
+    "Confirmed",
+    "Declined"
+  ],
+  "repeats": [
+    "Once",
+    "Daily",
+    "Weekdays",
+    "Weekly",
+    "Monthly"
+  ],
+  "minutes": [
+    15,
+    30,
+    45,
+    60,
+    90,
+    120
+  ],
+  "envelopeFormats": [
+    "IfTomorrow-1",
+    "IfTomorrow-2",
+    "IfTomorrow-3"
+  ],
+  "limits": {
+    "name": 48,
+    "profileName": 40,
+    "author": 60,
+    "noteText": 1600,
+    "taskTitle": 110,
+    "alias": 40,
+    "instruction": 1000,
+    "routine": 240,
+    "cardField": 100,
+    "tasks": 80,
+    "routines": 80,
+    "circle": 24,
+    "drills": 100,
+    "money": 100000000,
+    "envelopeBytes": 4000000
+  }
+}
