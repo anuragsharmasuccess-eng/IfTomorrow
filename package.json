@@ -1,0 +1,19 @@
+{
+  "name": "iftomorrow",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "Care circles, planned and unexpected absences, private AI and handovers",
+  "author": "Anurag Sharma (https://www.linkedin.com/in/anuragsharmapro/)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "format": "prettier --write dist/*.js dist/*.css tests/*.js package.json"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "onnxruntime-web": "1.22.0",
+    "prettier": "3.5.3"
+  }
+}

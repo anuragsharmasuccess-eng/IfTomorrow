@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Bundled AI assets must never be line-ending normalised
+*.onnx binary
+*.wasm binary

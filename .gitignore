@@ -1,0 +1,8 @@
+node_modules/
+*.ift
+*.pdf
+.env*
+.DS_Store
+coverage/
+.openai/
+*.log

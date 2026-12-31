@@ -1,0 +1,517 @@
+.maptop,
+.filters,
+.rangebar,
+.walknav,
+.measure span,
+.scoreintro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.overview,
+.walk {
+  max-width: 1000px;
+  margin: 28px auto 38px;
+  overflow-wrap: anywhere;
+}
+.maptop h2,
+.walk h2 {
+  font-size: clamp(34px, 4vw, 48px);
+  margin: 7px 0;
+}
+.rangebar,
+.filters {
+  background: #e6efeb;
+  border-radius: 14px;
+  padding: 4px;
+  justify-content: start;
+  gap: 2px;
+}
+.filters {
+  margin: 18px auto 12px;
+  width: fit-content;
+}
+.filters button,
+.rangebar button {
+  font-size: 14px;
+  padding: 8px 13px;
+}
+.mapstats,
+.impact {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 1px solid #d8e0dc;
+  border-radius: 18px;
+  background: white;
+  margin: 20px 0 14px;
+  overflow: hidden;
+}
+.mapstats div,
+.impact div {
+  padding: 16px 18px;
+  font-size: 14px;
+  border-right: 1px solid #e2eae6;
+}
+.mapstats b,
+.impact b {
+  font: normal 38px/1.2 Georgia;
+  display: block;
+  color: #165951;
+}
+.mapstats div:last-child {
+  background: #ffede5;
+}
+.mapstats div:last-child b,
+.hot {
+  color: #9a351b;
+}
+.signal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 22px;
+  background: #e8f2ed;
+  border-radius: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.signal.warning {
+  background: #ffeadb;
+  color: #812f16;
+}
+.signal span {
+  display: block;
+  margin-top: 3px;
+}
+.mapscroll {
+  overflow-x: auto;
+  padding: 7px 0;
+}
+.mapscroll svg {
+  display: block;
+  width: 100%;
+  max-width: 840px;
+  margin: auto;
+  min-width: 610px;
+}
+.calc {
+  margin: 18px auto;
+  max-width: 1000px;
+  border-block: 1px solid var(--line);
+}
+.calc table {
+  width: 100%;
+  text-align: left;
+  margin: 20px 0;
+  border-collapse: collapse;
+}
+.calc th,
+.calc td {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.scores {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: 24px;
+  max-width: 1060px;
+  margin: 34px auto 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 24px;
+}
+.scoreintro {
+  align-content: center;
+  justify-content: center;
+  text-align: center;
+}
+.dial {
+  position: relative;
+  width: 154px;
+}
+.dial b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  font: normal 47px/1 Georgia;
+}
+.dial small {
+  display: block;
+  text-align: center;
+  font: 16px system-ui;
+}
+.measures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.measure {
+  background: #f4f7f5;
+  text-align: left;
+  padding: 15px;
+  font-weight: 400;
+}
+.measure span b {
+  width: 100%;
+}
+.measure strong {
+  font-size: 19px;
+  color: #165951;
+}
+.measure progress,
+.walk progress {
+  height: 9px;
+  width: 100%;
+  display: block;
+  margin: 9px 0;
+  accent-color: #167466;
+}
+.walk {
+  max-width: 830px;
+}
+.walk > h2 {
+  margin: 27px 0 14px;
+}
+.walk > p {
+  font-size: 18px;
+}
+.walknav {
+  position: sticky;
+  bottom: 0;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  background: #fafaf6;
+}
+.walk .overview .maptop {
+  display: none;
+}
+.walk .overview {
+  margin-bottom: 12px;
+}
+.walk .mapscroll svg {
+  max-width: 715px;
+}
+.offer,
+.clash {
+  margin: 20px 0;
+  padding: 24px;
+  background: #e8f2ec;
+  border-radius: 20px;
+}
+.offer h3 {
+  margin-top: 12px;
+}
+.clash div {
+  padding: 18px;
+  background: #f8d7c9;
+  color: #732a15;
+  border-radius: 14px;
+  width: 65%;
+}
+.clash div + div {
+  margin: 8px 0 0 auto;
+  background: #ffedcc;
+}
+.clash b {
+  display: block;
+}
+.impact {
+  grid-template-columns: 1fr 1fr;
+}
+.tabs button {
+  padding-inline: 11px;
+}
+@media (max-width: 880px) {
+  .scores {
+    grid-template-columns: 1fr;
+  }
+  .scoreintro {
+    flex-wrap: nowrap;
+    text-align: left;
+  }
+  .dial {
+    min-width: 110px;
+  }
+  .mapstats div {
+    padding: 10px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .tabs button {
+    padding: 5px 2px;
+    font-size: 14px;
+  }
+  .tabs .sos {
+    margin: 0;
+  }
+}
+@media (max-width: 650px) {
+  .mapstats {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .mapstats div {
+    grid-column: span 2;
+    font-size: 14px;
+  }
+  .mapstats div:nth-child(n + 4) {
+    grid-column: span 3;
+    border-top: 1px solid var(--line);
+  }
+  .mapstats b {
+    font-size: 29px;
+  }
+  .scores {
+    padding: 10px;
+  }
+  .measures {
+    grid-template-columns: 1fr;
+  }
+  .rangebar,
+  .filters {
+    width: 100%;
+    justify-content: center;
+  }
+  .rangebar button,
+  .filters button {
+    padding: 6px 8px;
+  }
+  .tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tabs .sos {
+    grid-column: 1/-1;
+  }
+  .calc table {
+    font-size: 14px;
+  }
+  .walknav button {
+    padding-inline: 10px;
+  }
+  .mapscroll:before {
+    content: "Swipe across the diagram to see helpers";
+    color: var(--muted);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .walk .issue > div:last-child {
+    max-width: 100%;
+  }
+  .walk .issue {
+    flex-wrap: wrap;
+  }
+  .dial b {
+    font-size: 36px;
+  }
+  .scoreintro {
+    padding: 10px;
+  }
+  .scoreintro p {
+    font-size: 15px;
+  }
+}
+.concentration {
+  background: #e8f0f3;
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 20px;
+}
+.concentration p {
+  margin: 3px 0;
+}
+.maplinks {
+  display: flex;
+  gap: 17px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  font-size: 14px;
+}
+#scorecard,
+#scenarios,
+#daily {
+  scroll-margin-top: 12px;
+}
+.storytour {
+  max-width: 980px;
+  margin: 32px auto 50px;
+}
+.storytour h2 {
+  margin: 24px 0 16px;
+  font-size: clamp(36px, 4vw, 55px);
+  max-width: 28ch;
+}
+.storytour .lead {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.55;
+  max-width: 74ch;
+}
+.kicker,
+.storytour .route small {
+  display: block;
+  font-size: 14px;
+  color: #345c57;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.storytour .route small {
+  margin-bottom: 18px;
+}
+.storytour .route {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.teach,
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 24px 0;
+}
+.teach {
+  padding: 24px 0;
+  border-block: 1px solid var(--line);
+}
+.teach b,
+.moment span,
+.facts strong {
+  display: block;
+}
+.teach b {
+  margin-bottom: 6px;
+}
+.storytour h3 {
+  margin: 8px 0 14px;
+}
+.storytour .row {
+  margin-top: 24px;
+}
+.footnote {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 18px 0;
+}
+.rail,
+.options {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.rail {
+  background: #e6efeb;
+  padding: 5px;
+  border-radius: 16px;
+}
+.rail button,
+.options button {
+  flex: 1;
+}
+.options button {
+  border: 1px solid #96a7a7;
+}
+.options button[aria-pressed="true"] {
+  background: var(--sea);
+  color: white;
+}
+.lessonbody {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 20px 26px;
+  border-radius: 20px;
+}
+.facts {
+  margin: 0 0 18px;
+  gap: 8px;
+}
+.facts div {
+  background: #e7f2ec;
+  padding: 15px;
+  border-radius: 12px;
+}
+.facts strong {
+  font: normal 30px Georgia;
+  color: var(--sea);
+}
+.facts span {
+  font-size: 15px;
+}
+.moment {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  padding: 13px 0;
+}
+.moment + .moment {
+  border-top: 1px solid var(--line);
+}
+.moment > b {
+  color: var(--sea);
+}
+.storytour blockquote {
+  margin: 18px 0 8px;
+  padding: 8px 18px;
+  font: normal 21px/1.45 Georgia;
+  border-left: 4px solid #cc7548;
+}
+.lessonTip {
+  background: #fce9da;
+  display: block;
+  color: #67351f;
+  padding: 18px 24px;
+  margin: 18px 0;
+  border-radius: 14px;
+}
+.lessonTip p {
+  margin: 3px 0 0;
+}
+.storytour .walknav {
+  position: static;
+}
+@media (max-width: 650px) {
+  .storytour {
+    margin-top: 18px;
+  }
+  .storytour .teach {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .storytour .lessonbody {
+    padding: 14px;
+  }
+  .storytour .rail {
+    gap: 1px;
+  }
+  .rail button,
+  .options button {
+    font-size: 14px;
+    padding: 8px 3px;
+  }
+  .moment {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .facts {
+    grid-template-columns: 1fr;
+  }
+  .facts div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .facts strong {
+    font-size: 23px;
+  }
+  .storytour .route small {
+    margin: 0 0 8px;
+  }
+  .storytour .walknav button {
+    max-width: 77%;
+  }
+}

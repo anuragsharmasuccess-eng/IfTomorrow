@@ -1,0 +1,323 @@
+.brief,
+.layout,
+.numbers,
+.week,
+.task,
+.pair,
+.period {
+  display: grid;
+  gap: 16px;
+}
+.brief {
+  grid-template-columns: 1fr 245px;
+  align-items: center;
+  background: #e3efe9;
+  border-radius: 26px;
+  padding: 26px 38px 0;
+  overflow: hidden;
+}
+.brief > div {
+  padding-bottom: 14px;
+}
+.brief img {
+  width: 100%;
+  align-self: end;
+  margin-bottom: -9px;
+}
+.brief p {
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: var(--ink);
+}
+.brief .tip,
+.tip {
+  font-size: 15px;
+  color: #415950;
+}
+.brief h2 {
+  margin-bottom: 12px;
+}
+.brief .row {
+  margin-top: 18px;
+}
+.numbers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 26px 4px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+.numbers > div + div {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+.numbers strong {
+  display: block;
+  font:
+    normal 39px Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.layout {
+  grid-template-columns: minmax(0, 1.95fr) minmax(290px, 1fr);
+  gap: 30px;
+}
+.layout article {
+  margin: 0 0 16px;
+}
+.task {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 13px;
+}
+.task small {
+  display: block;
+  font-weight: 400;
+}
+.body,
+.when,
+.issue,
+aside p {
+  overflow-wrap: anywhere;
+}
+.body {
+  grid-column: 2;
+}
+.when {
+  font-size: 17px;
+  color: var(--sea);
+  font-weight: 680;
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+}
+.pill,
+.mini {
+  border-radius: 20px;
+  color: var(--sea);
+  font-size: 13px;
+  background: var(--aqua);
+  font-weight: 620;
+  padding: 5px 10px;
+}
+.amber {
+  background: #ffe7d1;
+  color: #8c3816;
+}
+.mini {
+  background: white;
+  border: 1px solid #c2d3cd;
+  min-height: 39px;
+  margin: 2px;
+}
+.mini:hover {
+  background: var(--aqua);
+}
+.compact {
+  margin: 0 0 10px;
+}
+.list {
+  margin: 12px 0;
+}
+.week {
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 620;
+  margin: 20px 0;
+}
+.week small {
+  font-size: 12px;
+}
+.column {
+  margin: 8px 0;
+}
+.tip {
+  margin-top: 16px;
+}
+.period,
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.period {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+.period label,
+.pair label {
+  margin: 0;
+  font-size: 14px;
+  min-width: 0;
+}
+.periodlabel {
+  margin-top: 30px;
+}
+#holiday {
+  background: #e3efe9;
+  padding: 22px;
+  border-radius: 18px;
+}
+select {
+  display: block;
+  appearance: none;
+  border: 1px solid #91a1a1;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%23172f43' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: var(--ink);
+  padding: 13px 28px 13px 10px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  min-height: 51px;
+  width: 100%;
+  margin-top: 6px;
+}
+#task input:not([type="checkbox"]),
+.period input {
+  min-width: 0;
+  min-height: 51px;
+}
+#task .primary,
+.issue .quiet {
+  margin-bottom: 8px;
+}
+.issue {
+  border-bottom: 1px solid var(--line);
+}
+.issue .task {
+  border: none;
+  padding-bottom: 6px;
+}
+.issue + .issue {
+  margin-top: 4px;
+}
+#intelligence button {
+  margin: 6px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.thinking {
+  color: var(--sea);
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--aqua);
+}
+@media (max-width: 960px) {
+  .period {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brief {
+    grid-template-columns: 1fr 180px;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .tabs {
+    flex-wrap: wrap;
+  }
+  .tabs button {
+    padding: 8px 11px;
+  }
+  .layout aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .brief {
+    grid-template-columns: 1fr;
+    padding: 22px 18px 0;
+  }
+  .brief img {
+    display: none;
+  }
+  .brief p {
+    font-size: 16px;
+  }
+  .numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 18px 0;
+  }
+  .numbers > div + div {
+    padding-left: 12px;
+  }
+  .numbers > div:nth-child(3) {
+    padding: 0;
+    border: 0;
+  }
+  .numbers strong {
+    font-size: 31px;
+  }
+  .layout aside {
+    grid-template-columns: 1fr;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin: 12px 0 19px;
+  }
+  .tabs button {
+    padding: 8px 2px;
+  }
+  .task {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .controls {
+    grid-column: 2/-1;
+  }
+  .body {
+    font-size: 15px;
+  }
+  .task small {
+    font-size: 13px;
+  }
+  .when {
+    min-width: 46px;
+    font-size: 15px;
+  }
+  .pill {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .pair label,
+  .period label {
+    overflow-wrap: anywhere;
+  }
+  #holiday {
+    padding: 14px;
+  }
+  .period input,
+  .pair input {
+    padding: 10px 5px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 60px);
+  }
+}
+@media (max-width: 370px) {
+  .pair,
+  .period {
+    grid-template-columns: 1fr;
+  }
+  .week small {
+    font-size: 10px;
+  }
+}
+@media print {
+  .tabs {
+    display: none !important;
+  }
+}
+.gain {
+  background: #fff0db;
+}
+.gain div:last-child {
+  margin-top: 14px;
+}
