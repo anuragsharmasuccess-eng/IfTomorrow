@@ -32,7 +32,7 @@ read the same envelope throughout.
 | Python model tooling | `apps/ml`, 30 tests |
 | Containers and CI | `infra/`, `.github/workflows/stack.yml` |
 
-**166 tests across the two editions**: 45 in 0.8.0, 77 in the shared domain, 22
+**193 tests across the two editions**: 45 in 0.8.0, 77 in the shared domain, 22
 in the sync service, 19 in the interface, 30 in the model tooling.
 
 ## Not done
